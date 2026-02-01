@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2025-01-01",
+    "food_item": "Biryani",
+    "category": "Main Course",
+    "price": 180,
+    "quantity_sold": 120
+  },
+  {
+    "date": "2025-01-01",
+    "food_item": "Burger",
+    "category": "Fast Food",
+    "price": 90,
+    "quantity_sold": 200
+  },
+  {
+    "date": "2025-01-02",
+    "food_item": "Pizza",
+    "category": "Fast Food",
+    "price": 150,
+    "quantity_sold": 160
+  },
+  {
+    "date": "2025-01-02",
+    "food_item": "Dosa",
+    "category": "Breakfast",
+    "price": 60,
+    "quantity_sold": 250
+  },
+  {
+    "date": "2025-01-03",
+    "food_item": "Fried Rice",
+    "category": "Main Course",
+    "price": 120,
+    "quantity_sold": 140
+  }
+]

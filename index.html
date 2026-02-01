@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Sales & Demand Analysis</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f7;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 8px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #1e8449;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+    }
+
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+
+    canvas {
+      max-width: 700px;
+      margin: 30px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍽 Food Sales & Demand Analysis</h1>
+
+  <button onclick="loadSales()">Sales Data</button>
+  <button onclick="loadDemand()">Demand Analysis</button>
+  <button onclick="loadRevenue()">Revenue Analysis</button>
+
+  <table id="dataTable"></table>
+
+  <canvas id="chart"></canvas>
+
+  <script>
+    let chartInstance;
+
+    // Load Sales Table
+    function loadSales() {
+      fetch("http://localhost:3000/sales")
+        .then(res => res.json())
+        .then(data => {
+          let table = `
+            <tr>
+              <th>Food Item</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Quantity Sold</th>
+            </tr>
+          `;
+          data.forEach(item => {
+            table += `
+              <tr>
+                <td>${item.food_item}</td>
+                <td>${item.category}</td>
+                <td>${item.price}</td>
+                <td>${item.quantity_sold}</td>
+              </tr>
+            `;
+          });
+          document.getElementById("dataTable").innerHTML = table;
+          clearChart();
+        });
+    }
+
+    // Demand Analysis
+    function loadDemand() {
+      fetch("http://localhost:3000/demand")
+        .then(res => res.json())
+        .then(data => {
+          drawChart(data, "Food Demand (Quantity Sold)");
+          document.getElementById("dataTable").innerHTML = "";
+        });
+    }
+
+    // Revenue Analysis
+    function loadRevenue() {
+      fetch("http://localhost:3000/revenue")
+        .then(res => res.json())
+        .then(data => {
+          drawChart(data, "Revenue per Food Item");
+          document.getElementById("dataTable").innerHTML = "";
+        });
+    }
+
+    function drawChart(data, label) {
+      const labels = Object.keys(data);
+      const values = Object.values(data);
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(document.getElementById("chart"), {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: label,
+            data: values
+          }]
+        }
+      });
+    }
+
+    function clearChart() {
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+    }
+  </script>
+
+</body>
+</html>
